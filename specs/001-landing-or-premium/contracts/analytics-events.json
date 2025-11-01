@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Analytics Events Schema",
+  "description": "Eventos de conversão e interação rastreados na landing OR-Edu Library.",
+  "type": "object",
+  "required": ["eventName", "timestamp"],
+  "properties": {
+    "eventName": {
+      "type": "string",
+      "enum": [
+        "cta_doc_click",
+        "cta_github_click",
+        "cta_premium_lead",
+        "cta_install_copy"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "persona": {
+      "type": "string",
+      "enum": ["student", "professor", "developer"],
+      "description": "Persona identificada via copy seletora (opcional)."
+    },
+    "ctaVariant": {
+      "type": "string",
+      "pattern": "^v[0-9]+$",
+      "description": "Identificador de teste A/B."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number"]
+      },
+      "description": "Informações adicionais (ex.: label do módulo, seção).",
+      "maxProperties": 10
+    }
+  },
+  "additionalProperties": false
+}

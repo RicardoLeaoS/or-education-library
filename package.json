@@ -1,0 +1,19 @@
+{
+  "name": "or-education-library",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --filter landing dev",
+    "build": "pnpm --filter landing build",
+    "start": "pnpm --filter landing start",
+    "lint": "pnpm --filter landing lint",
+    "test": "pnpm --filter landing test",
+    "test:e2e": "pnpm --filter landing test:e2e",
+    "lighthouse": "pnpm --filter landing lighthouse",
+    "vitals:report": "pnpm --filter landing vitals:report"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
